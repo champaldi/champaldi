@@ -1,0 +1,11 @@
+....nnnnnn....
+..nnnnnnnnnn..
+.nnnnnnnnnnnn.
+nnnnnnnnnnnnnn
+nnnnnnnnnnnnnn
+..............
+nnnnnnnnnnnnnn
+nnnnnnnnnnnnnn
+.nnnnnnnnnnnn.
+..nnnnnnnnnn..
+....nnnnnn....
