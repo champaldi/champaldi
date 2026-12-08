@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="190" viewBox="0 0 840 190" role="img" aria-labelledby="title desc"><title id="title">Argus</title><desc id="desc">Exam proctoring that runs entirely on the student’s PC. Phone and gaze detection, remote-access checks, teacher review.</desc>
+<rect x="1" y="1" width="838" height="188" rx="16" fill="#f7f9fc" stroke="#d6dde7"/>
+<path d="M24 23h30" stroke="#17857a" stroke-width="3"/><text x="68" y="27" fill="#b4741a" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="1.2" font-weight="700">LOCAL AI PROCTORING · HACKATHON</text>
+<text x="24" y="67" fill="#18212e" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700">Argus</text>
+<text x="24" y="100" fill="#566275" font-family="Arial,Helvetica,sans-serif" font-size="15" >Exam proctoring that runs entirely on the student’s PC.</text><text x="24" y="123" fill="#566275" font-family="Arial,Helvetica,sans-serif" font-size="15" >Phone and gaze detection, remote-access checks, teacher review.</text>
+<text x="24" y="165" fill="#17857a" font-family="Arial,Helvetica,sans-serif" font-size="12" letter-spacing=".5">Python / YOLOv8 / CLIP / MediaPipe</text>
+<g transform="translate(640 48)"><path d="M10 20v-12h12M118 8h12v12M130 70v12h-12M22 82h-12v-12" stroke="#17857a" stroke-width="2.5" fill="none"/>
+      <path d="M22 45c14-20 32-28 48-28s34 8 48 28c-14 20-32 28-48 28s-34-8-48-28z" fill="none" stroke="#b4741a" stroke-width="2.5"/>
+      <circle cx="70" cy="45" r="14" fill="none" stroke="#b4741a" stroke-width="2.5"/><circle cx="70" cy="45" r="5" fill="#b4741a"/>
+      <path d="M14 45h112" stroke="#c0503f" stroke-width="1.5" opacity=".7"/></g>
+<text x="816" y="165" fill="#566275" font-family="Arial,Helvetica,sans-serif" font-size="11" text-anchor="end">01</text></svg>
