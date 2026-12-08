@@ -1,5 +1,5 @@
 // Builds every SVG in assets/ from the data below. Run: node scripts/build.mjs
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const FONT = 'Arial,Helvetica,sans-serif';
 const THEMES = {
@@ -8,61 +8,39 @@ const THEMES = {
 };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const out = (path, svg) => { mkdirSync(path.replace(/\/[^/]+$/, ''), { recursive: true }); writeFileSync(path, svg); };
-const stripAnim = (svg) => svg.replace(/<animate[^>]*\/>/g, '').replace(/<animateMotion[^>]*\/>/g, '');
 
-// Seeded PRNG so rebuilds give the same stars and skyline.
-let seed = 7;
+// Seeded PRNG so rebuilds give the same petals.
+let seed = 11;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
+// Animated cover: banner.png embedded, with falling petals, a glowing sun and water glints on top.
+// Coordinates match the 1580×725 picture (window opening ≈ x 275–1305, y 60–640).
 function banner() {
-  const W = 1200, H = 360;
-  const stars = Array.from({ length: 90 }, (_, i) => {
-    const x = (rnd() * W).toFixed(1), y = (rnd() * 210).toFixed(1), r = (0.6 + rnd() * 1.3).toFixed(2);
-    const anim = i % 3 === 0 ? `<animate attributeName="opacity" values="1;.2;1" dur="${(3 + rnd() * 5).toFixed(1)}s" begin="${(rnd() * 4).toFixed(1)}s" repeatCount="indefinite"/>` : '';
-    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#f6efe0" opacity="${(0.4 + rnd() * 0.6).toFixed(2)}">${anim}</circle>`;
+  const W = 1580, H = 725;
+  const png = readFileSync('assets/banner.png').toString('base64');
+  const petals = Array.from({ length: 36 }, () => {
+    const x = 290 + rnd() * 1000, y = 70 + rnd() * 190, fall = 330 + rnd() * 240;
+    const sway = 30 + rnd() * 50, drift = -60 + rnd() * 140, dur = (9 + rnd() * 8).toFixed(1), begin = (-rnd() * 17).toFixed(1);
+    const s = rnd() < 0.5 ? 9 : 12, fill = rnd() < 0.6 ? '#f4d9e3' : '#e3aec4';
+    const path = `M${x.toFixed(0)} ${y.toFixed(0)} q${sway.toFixed(0)} ${(fall / 4).toFixed(0)} ${(drift / 2).toFixed(0)} ${(fall / 2).toFixed(0)} t${(drift / 2).toFixed(0)} ${(fall / 2).toFixed(0)}`;
+    return `<g opacity="0"><rect width="${s}" height="${s - 3}" fill="${fill}"/><rect x="3" y="${s - 3}" width="${s - 6}" height="3" fill="${fill}"/>`
+      + `<animateMotion path="${path}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/>`
+      + `<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.8;1" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></g>`;
   }).join('');
-  // Two skyline layers; windows only on the near one.
-  const skyline = (base, minH, maxH, color, windows) => {
-    let x = 0, g = '', w = '';
-    while (x < W) {
-      const bw = 26 + rnd() * 46, bh = minH + rnd() * (maxH - minH);
-      if (x > 700 && x < 820) { x += bw; continue; } // leave room for the tower
-      g += `<rect x="${x.toFixed(1)}" y="${(base - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}"/>`;
-      if (windows) for (let wy = base - bh + 10; wy < base - 8; wy += 14) for (let wx = x + 6; wx < x + bw - 6; wx += 10)
-        if (rnd() < 0.16) w += `<rect x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" width="4" height="5" rx="1"/>`;
-      x += bw + 2;
-    }
-    return `<g fill="${color}">${g}</g>` + (w ? `<g fill="#f2b65a" opacity=".75">${w}</g>` : '');
-  };
-  // Observation tower with a golden sphere, standing over the city.
-  const tower = `<g>
-    <path d="M752 300 L756 176 L764 176 L768 300 Z" fill="#28324a"/>
-    <path d="M756 178 C742 160 736 140 742 118 M764 178 C778 160 784 140 778 118 M758 178 C750 158 750 136 752 116 M762 178 C770 158 770 136 768 116" stroke="#28324a" stroke-width="3" fill="none"/>
-    <circle cx="760" cy="112" r="34" fill="#f2b65a" opacity=".12"><animate attributeName="opacity" values=".12;.28;.12" dur="6s" repeatCount="indefinite"/></circle>
-    <circle cx="760" cy="112" r="16" fill="url(#sphere)"/>
-  </g>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t">
-  <title id="t">An original night skyline: a golden-sphere tower above a city, stars and a signal running along the horizon.</title>
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f1c"/><stop offset=".65" stop-color="#16213a"/><stop offset="1" stop-color="#2b2a44"/></linearGradient>
-    <radialGradient id="sphere" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ffe3a3"/><stop offset=".6" stop-color="#f2b65a"/><stop offset="1" stop-color="#b8782a"/></radialGradient>
-    <linearGradient id="trail" x1="0" x2="1"><stop offset="0" stop-color="#5fd1c4" stop-opacity="0"/><stop offset="1" stop-color="#5fd1c4"/></linearGradient>
-    <clipPath id="frame"><rect width="${W}" height="${H}" rx="18"/></clipPath>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="${W}" height="${H}" fill="url(#sky)"/>
-    ${stars}
-    <circle cx="1050" cy="78" r="26" fill="#f6efe0"/><circle cx="1062" cy="70" r="24" fill="#0d1424"/>
-    ${skyline(300, 40, 110, '#141c2d', false)}
-    ${tower}
-    ${skyline(312, 20, 70, '#0e1522', true)}
-    <rect y="312" width="${W}" height="48" fill="#0b111c"/>
-    <path d="M0 312H${W}" stroke="#2a3446"/>
-    <rect x="-160" y="310" width="160" height="3" rx="1.5" fill="url(#trail)"><animate attributeName="x" from="-160" to="${W}" dur="7s" repeatCount="indefinite"/></rect>
-  </g>
-</svg>`;
-  out('assets/banner.svg', svg);
-  out('assets/banner-static.svg', stripAnim(svg));
+  const glints = Array.from({ length: 14 }, (_, i) => {
+    const x = 300 + rnd() * 980, y = 578 + rnd() * 50, w = 14 + rnd() * 40, dur = (3 + rnd() * 4).toFixed(1);
+    return `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="5" fill="${i % 3 ? '#d9b8c8' : '#f3a07e'}" opacity="0"><animate attributeName="opacity" values="0;.7;0" dur="${dur}s" begin="${(-rnd() * 6).toFixed(1)}s" repeatCount="indefinite"/></rect>`;
+  }).join('');
+  out('assets/banner.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t">
+<title id="t">Pixel-art view from a wooden veranda: cherry blossom petals falling over red pagodas by a lake at sunset.</title>
+<defs><clipPath id="win"><rect x="275" y="60" width="1030" height="580"/></clipPath><radialGradient id="glow"><stop offset="0" stop-color="#ffb08a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb08a" stop-opacity="0"/></radialGradient></defs>
+<image width="${W}" height="${H}" style="image-rendering:pixelated" href="data:image/png;base64,${png}"/>
+<g clip-path="url(#win)">
+<circle cx="900" cy="304" r="70" fill="url(#glow)"><animate attributeName="r" values="60;78;60" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;1;.6" dur="6s" repeatCount="indefinite"/></circle>
+${glints}
+${petals}
+</g>
+</svg>`);
 }
 
 function focus() {

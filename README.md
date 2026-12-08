@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-static.svg">
-    <img src="assets/banner.svg" alt="An original night skyline: a golden-sphere tower above a city, stars and a signal running along the horizon." width="100%">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner.png">
+    <img src="assets/banner.svg" alt="Pixel-art view from a wooden veranda: cherry blossom branches, red pagodas by a lake and a setting sun." width="100%">
   </picture>
 </p>
 
@@ -77,4 +77,4 @@ I'm **Aldiyar, a cybersecurity student at Astana IT University ('27)**, passiona
 
 ---
 
-<sub>Hackathon and portfolio projects, some built with AI assistance. Scope and limitations are documented in each repository. Artwork is original and rebuilt with `node scripts/build.mjs`.</sub>
+<sub>Hackathon and portfolio projects, some built with AI assistance. Scope and limitations are documented in each repository. Cards and panels are rebuilt with `node scripts/build.mjs`.</sub>
