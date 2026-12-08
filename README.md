@@ -78,7 +78,7 @@ I'm **Aldiyar, a cybersecurity student at Astana IT University ('27)** focused o
 
 | Certification | Issued |
 | :--- | :--- |
-| **IELTS Academic 7.5 (C1)** · British Council / IDP / Cambridge | November 2026 · Listening 8.0 · Reading 8.5 · Writing 7.0 · Speaking 6.5 |
+| **IELTS Academic 7.5 (C1)** · British Council | November 2026 · Listening 8.0 · Reading 8.5 · Writing 7.0 · Speaking 6.5 |
 | **Splunk Power User** · CYBERFOX | October 2026 · final score 100% |
 | **Security Operations Fundamentals** · Palo Alto Networks | March 2026 |
 | **Intro to Splunk** · Splunk | March 2026 |
