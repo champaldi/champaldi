@@ -44,13 +44,13 @@ ${petals}
 }
 
 function focus() {
-  const words = ['Cybersecurity', 'Applied AI', 'Hackathon builds'];
+  const words = ['SOC & blue team', 'Applied AI', 'Hackathon builds'];
   // Each word owns a third of the 12 s loop, with short cross-fades.
   const vals = ['1;1;0;0;0;0;1', '0;0;1;1;0;0;0', '0;0;0;0;1;1;0'];
-  const texts = words.map((w, i) => `<text x="360" y="34" text-anchor="middle" opacity="${i ? 0 : 1}">${w} _<animate attributeName="opacity" dur="12s" values="${vals[i]}" keyTimes="0;.28;.34;.61;.67;.95;1" repeatCount="indefinite"/></text>`).join('');
-  const head = `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="54" viewBox="0 0 720 54" role="img" aria-label="${words.join(', ')}"><style>text{font:18px monospace;fill:#b4741a}@media(prefers-color-scheme:dark){text{fill:#f2b65a}}</style>`;
+  const texts = words.map((w, i) => `<text x="360" y="34" text-anchor="middle" opacity="${i ? 0 : 1}">${esc(w)} _<animate attributeName="opacity" dur="12s" values="${vals[i]}" keyTimes="0;.28;.34;.61;.67;.95;1" repeatCount="indefinite"/></text>`).join('');
+  const head = `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="54" viewBox="0 0 720 54" role="img" aria-label="${esc(words.join(', '))}"><style>text{font:18px monospace;fill:#b4741a}@media(prefers-color-scheme:dark){text{fill:#f2b65a}}</style>`;
   out('assets/focus.svg', head + texts + '</svg>');
-  out('assets/focus-static.svg', head + `<text x="360" y="34" text-anchor="middle">${words.join(' · ')}</text></svg>`);
+  out('assets/focus-static.svg', head + `<text x="360" y="34" text-anchor="middle">${esc(words.join(" · "))}</text></svg>`);
 }
 
 function button(name, label, dot) {
@@ -60,7 +60,7 @@ function button(name, label, dot) {
 
 const PROJECTS = [
   {
-    id: 'argus', no: '01', kicker: 'LOCAL AI PROCTORING · HACKATHON', title: 'Argus',
+    id: 'argus', no: '01', kicker: 'LOCAL AI PROCTORING · 1ST PLACE, QOSTANAI AI HACKATHON', title: 'Argus',
     lines: ['Exam proctoring that runs entirely on the student’s PC.', 'Phone and gaze detection, remote-access checks, teacher review.'],
     tech: 'Python / YOLOv8 / CLIP / MediaPipe',
     art: (c) => `<path d="M10 20v-12h12M118 8h12v12M130 70v12h-12M22 82h-12v-12" stroke="${c.teal}" stroke-width="2.5" fill="none"/>
@@ -84,9 +84,9 @@ ${t(816, 165, 11, c.muted, p.no, 'text-anchor="end"')}</svg>`;
 }
 
 const STACK = [
+  ['SECURITY', 'coral', ['Splunk · SPL · Wazuh', 'Sysmon · Wireshark · Nmap', 'SIEM · MITRE ATT&CK']],
   ['AI / ML', 'amber', ['Python · YOLOv8 · CLIP', 'MediaPipe · OpenCV', 'LLM evaluation · prompts']],
-  ['BACKEND', 'teal', ['FastAPI · SQLite', 'PostgreSQL · pytest', 'GitHub Actions · Docker']],
-  ['FRONTEND', 'coral', ['TypeScript · React', 'Vite · HTML / CSS', 'Cloudflare Pages · Vercel']],
+  ['BUILD', 'teal', ['FastAPI · SQLite · SQL', 'TypeScript · React', 'Linux · GitHub Actions']],
 ];
 
 function stack(theme) {
@@ -94,7 +94,7 @@ function stack(theme) {
   const panels = STACK.map(([head, accent, rows], i) => {
     const x = 1 + i * 282;
     return `<rect x="${x}" y="1" width="274" height="190" rx="14" fill="${c.card}" stroke="${c.stroke}"/><rect x="${x + 20}" y="23" width="22" height="3" rx="1.5" fill="${c[accent]}"/><text x="${x + 52}" y="29" font-family="${FONT}" font-size="13" font-weight="700" letter-spacing="1.4" fill="${c[accent]}">${head}</text>`
-      + rows.map((r, j) => `<text x="${x + 20}" y="${76 + j * 40}" font-family="${FONT}" font-size="16" fill="${c.text}">${r}</text>`).join('');
+      + rows.map((r, j) => `<text x="${x + 20}" y="${76 + j * 40}" font-family="${FONT}" font-size="16" fill="${c.text}">${esc(r)}</text>`).join('');
   }).join('');
   const label = STACK.map(([h, , r]) => `${h}: ${r.join(', ')}`).join('. ').replace(/ · /g, ', ');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="192" viewBox="0 0 840 192" role="img" aria-labelledby="title"><title id="title">${esc(label)}</title>${panels}</svg>`;
