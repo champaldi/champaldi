@@ -90,24 +90,6 @@ const PROJECTS = [
       <circle cx="70" cy="45" r="14" fill="none" stroke="${c.amber}" stroke-width="2.5"/><circle cx="70" cy="45" r="5" fill="${c.amber}"/>
       <path d="M14 45h112" stroke="${c.coral}" stroke-width="1.5" opacity=".7"/>`,
   },
-  {
-    id: 'safecode-ai', no: '02', kicker: 'PULL-REQUEST SECURITY REVIEW', title: 'SafeCode AI',
-    lines: ['A GitHub Action that scans only the lines a pull request changes.', 'AST rules, a false-positive filter and inline suggested fixes.'],
-    tech: 'Python / AST / GitHub Actions / FastAPI',
-    art: (c) => [0, 1, 2, 3, 4].map((i) => {
-      const color = [c.muted, c.coral, c.teal, c.muted, c.coral][i], sign = ['', '−', '+', '', '−'][i];
-      return `<rect x="0" y="${6 + i * 16}" width="96" height="11" rx="3" fill="${color}" opacity="${sign ? 0.35 : 0.15}"/><text x="4" y="${15 + i * 16}" font-family="monospace" font-size="10" fill="${color}">${sign}</text>`;
-    }).join('') + `<path d="M124 10l22 8v20c0 16-10 28-22 34-12-6-22-18-22-34V18z" fill="none" stroke="${c.amber}" stroke-width="2.5"/><path d="m114 40 7 7 13-14" stroke="${c.teal}" stroke-width="2.5" fill="none"/>`,
-  },
-  {
-    id: 'qazscore', no: '03', kicker: 'EDTECH · IELTS PREPARATION', title: 'QazScore',
-    lines: ['Free IELTS Listening and Reading practice in Russian and Kazakh.', 'Guided training, theory modules and a timed reading workspace.'],
-    tech: 'TypeScript / React / Vite / PostgreSQL',
-    art: (c) => [5.5, 6, 6.5, 7, 7.5, 8].map((v, i) => {
-      const h = (v - 4.5) * 18;
-      return `<rect x="${8 + i * 22}" y="${80 - h}" width="14" height="${h}" rx="3" fill="${i === 5 ? c.amber : c.teal}" opacity="${0.35 + i * 0.12}"/>`;
-    }).join('') + `<path d="M0 82h140" stroke="${c.stroke}" stroke-width="1.5"/><text x="139" y="8" text-anchor="end" font-family="${FONT}" font-size="12" font-weight="700" fill="${c.amber}">Band 8.0</text>`,
-  },
 ];
 
 function card(p, theme) {
